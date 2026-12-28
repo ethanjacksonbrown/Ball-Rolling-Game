@@ -2,10 +2,10 @@ import Foundation
 import GoogleMobileAds
 import UIKit
 
-/// AdMob unit IDs. Currently Google's official test IDs — swap for real ones before release.
+/// AdMob unit IDs for the Biome Racing app.
 enum AdConfig {
-    static let interstitialUnitID = "ca-app-pub-3940256099942544/4411468910"
-    static let rewardedUnitID = "ca-app-pub-3940256099942544/1712485313"
+    static let interstitialUnitID = "ca-app-pub-6108104072511799/1199744982"
+    static let rewardedUnitID = "ca-app-pub-6108104072511799/4482268465"
     /// Coins granted when a rewarded ad is finished.
     static let rewardedCoinBonus = 50
     /// Show a full-screen interstitial after every N finished races.

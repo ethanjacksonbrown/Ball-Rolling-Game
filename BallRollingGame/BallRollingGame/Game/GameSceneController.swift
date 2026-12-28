@@ -41,6 +41,8 @@ final class GameSceneController: NSObject, ObservableObject {
     private var awaitingPodium = false
     /// Latches endRace before @Published `state` hops to main (renderer is off-main).
     private var raceResultPending = false
+    /// Finish order captured on the renderer thread. `finishPlace` is published later on main.
+    private var resolvedFinishPlace = 1
     private var podiumTimer: Float = 0
     private let podiumTimeout: Float = 14
     private var finishLeadMeters: Float = 0
@@ -111,6 +113,7 @@ final class GameSceneController: NSObject, ObservableObject {
         input.reset()
         runTime = 0
         finishPlace = 1
+        resolvedFinishPlace = 1
         nextFinishOrder = 1
         finishOrders.removeAll()
         finishLeadMeters = 0
@@ -580,6 +583,7 @@ final class GameSceneController: NSObject, ObservableObject {
         guard !awaitingPodium else { return }
         awaitingPodium = true
         cameraLockedAtFinish = true
+        resolvedFinishPlace = playerPlace
         podiumTimer = 0
         let rivalZ = bots
             .filter { $0.isAlive || $0.hasFinished }
@@ -876,7 +880,7 @@ final class GameSceneController: NSObject, ObservableObject {
         if awaitingPodium {
             podiumTimer += deltaTime
             if podiumReady() {
-                endRace(playerPlace: finishPlace)
+                endRace(playerPlace: resolvedFinishPlace)
                 return
             }
         }

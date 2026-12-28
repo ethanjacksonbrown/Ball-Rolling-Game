@@ -3,8 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>GADApplicationIdentifier</key>
-	<!-- Google sample App ID for development. Replace with your AdMob app ID before App Store release. -->
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>ca-app-pub-6108104072511799~1284425338</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

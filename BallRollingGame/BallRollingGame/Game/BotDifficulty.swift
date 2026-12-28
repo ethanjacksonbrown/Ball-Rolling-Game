@@ -7,13 +7,13 @@ enum BotDifficultyStore {
     private static let leadsKey = "botDifficultyRecentLeads"
     private static let historyLimit = 5
     /// Never let bots climb to true "match or beat you" strength.
-    private static let maxRating: Float = 0.62
+    private static let maxRating: Float = 0.5
 
     /// 0 = easier bots, `maxRating` = still a notch under a strong player.
     static var rating: Float {
         get {
             if UserDefaults.standard.object(forKey: ratingKey) == nil {
-                return 0.38
+                return 0.26
             }
             return min(maxRating, max(0, UserDefaults.standard.float(forKey: ratingKey)))
         }
@@ -39,8 +39,8 @@ enum BotDifficultyStore {
         let avgPlace = Float(places.reduce(0, +)) / Float(places.count)
         let avgLead = leads.reduce(0, +) / Float(leads.count)
 
-        // Aim for ~2nd place — top three should feel like the usual outcome.
-        let desiredPlace: Float = 2.0
+        // Aim for ~1st–2nd — wins should feel common, top three still natural.
+        let desiredPlace: Float = 1.6
         let placeError = avgPlace - desiredPlace
         // Positive placeError (finishing 4th/5th) → drop bots hard.
         // Negative placeError (always 1st) → raise bots gently, and stay capped.
@@ -80,15 +80,15 @@ enum BotDifficultyStore {
     /// Per-bot tuning for the upcoming race — always a bit softer than a matched rival.
     static func profile(botIndex: Int) -> BotDifficultyProfile {
         let t = rating
-        let skillBases: [Float] = [0.7, 0.74, 0.68, 0.76]
-        let speedBases: [Float] = [0.92, 0.94, 0.91, 0.95]
+        let skillBases: [Float] = [0.6, 0.64, 0.58, 0.66]
+        let speedBases: [Float] = [0.86, 0.88, 0.85, 0.89]
         let i = min(max(botIndex, 0), 3)
 
         // Cap skill/speed under what a "fair mirror" of the player would be.
-        let skill = min(0.93, max(0.62, skillBases[i] + t * 0.18))
-        let speed = min(1.04, speedBases[i] + t * 0.12)
-        // Comfortable catch-up so the pack stays near enough for a top-3 fight.
-        let catchUp = 0.1 + (1 - t) * 0.18
+        let skill = min(0.84, max(0.52, skillBases[i] + t * 0.16))
+        let speed = min(0.97, speedBases[i] + t * 0.1)
+        // Mild catch-up so the pack stays in the race without rubber-banding hard.
+        let catchUp = 0.06 + (1 - t) * 0.12
         return BotDifficultyProfile(skill: skill, speedMultiplier: speed, catchUpStrength: catchUp)
     }
 

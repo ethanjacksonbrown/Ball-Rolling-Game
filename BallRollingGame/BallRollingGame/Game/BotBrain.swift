@@ -26,7 +26,7 @@ final class BotBrain {
         weavePhase: Float = 0,
         corridorPull: Float = 0.1
     ) {
-        self.skill = min(0.995, max(0.65, skill))
+        self.skill = min(0.995, max(0.5, skill))
         self.weaveAmplitude = weaveAmplitude
         self.weaveFrequency = weaveFrequency
         self.weavePhase = weavePhase
