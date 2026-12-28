@@ -368,6 +368,34 @@ struct ContentView: View {
                 Text("Music and sound effects are separate — turn effects down and keep the song, or the other way around.")
                     .font(.system(size: 13, weight: .medium, design: .rounded))
                     .foregroundStyle(.white.opacity(0.7))
+
+                Divider()
+                    .background(Color.white.opacity(0.25))
+
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Credits")
+                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+
+                    Text("Music: “5 Bells (NES)” by congusbongus — CC-BY 4.0 / OGA-BY 4.0")
+                        .font(.system(size: 13, weight: .medium, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.75))
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    Button {
+                        if let url = URL(string: "https://opengameart.org/users/congusbongus") {
+                            UIApplication.shared.open(url)
+                        }
+                    } label: {
+                        Text("Credits")
+                            .font(.system(size: 16, weight: .bold, design: .rounded))
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                            .background(Color.orange.opacity(0.9), in: Capsule())
+                    }
+                    .accessibilityHint("Opens congusbongus on OpenGameArt")
+                }
             }
             .padding(16)
             .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))

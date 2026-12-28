@@ -1,18 +1,12 @@
 import AVFoundation
 import Foundation
 
-/// Loops the Song Maker theme.
-/// Menu / non-race states play at 90 BPM; active racing plays at 150 BPM.
+/// Loops the in-game theme ("5 Bells (NES)" by congusbongus).
 final class GameMusic {
     static let shared = GameMusic()
 
-    private let baseBPM: Double = 90
-    private let menuBPM: Double = 90
-    private let raceBPM: Double = 150
-
     private var player: AVAudioPlayer?
     private var wantsPlaying = false
-    private var isRacing = false
     private var didConfigureSession = false
 
     private init() {
@@ -22,17 +16,15 @@ final class GameMusic {
     func prepare() {
         configureSessionIfNeeded()
         guard player == nil else { return }
-        guard let url = Bundle.main.url(forResource: "biome_theme", withExtension: "wav") else {
-            assertionFailure("Missing biome_theme.wav in app bundle")
+        guard let url = Bundle.main.url(forResource: "biome_theme", withExtension: "m4a") else {
+            assertionFailure("Missing biome_theme.m4a in app bundle")
             return
         }
         do {
             let audio = try AVAudioPlayer(contentsOf: url)
             audio.numberOfLoops = -1 // seamless native loop — no end gap
-            audio.enableRate = true
             audio.prepareToPlay()
             player = audio
-            applyRate()
             applyVolume()
         } catch {
             assertionFailure("Failed to load theme audio: \(error)")
@@ -50,10 +42,9 @@ final class GameMusic {
         player?.stop()
     }
 
-    /// `true` only while a race is actively running (not pause / finish / menus).
+    /// Kept for call-site compatibility; tempo stays at the track's native rate.
     func setRacing(_ racing: Bool) {
-        isRacing = racing
-        applyRate()
+        _ = racing
     }
 
     /// Re-check music volume after Settings changes.
@@ -66,12 +57,6 @@ final class GameMusic {
         }
     }
 
-    private func applyRate() {
-        let bpm = isRacing ? raceBPM : menuBPM
-        // WAV was rendered at baseBPM; rate scales wall-clock tempo.
-        player?.rate = Float(bpm / baseBPM)
-    }
-
     private func applyVolume() {
         player?.volume = max(0, min(1, SoundSettings.musicVolume))
     }
@@ -81,7 +66,6 @@ final class GameMusic {
         guard wantsPlaying else { return }
         guard SoundSettings.musicVolume > 0.001 else { return }
         guard let player else { return }
-        applyRate()
         applyVolume()
         if !player.isPlaying {
             player.play()

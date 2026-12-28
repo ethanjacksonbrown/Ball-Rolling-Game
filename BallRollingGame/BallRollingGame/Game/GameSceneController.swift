@@ -464,7 +464,7 @@ final class GameSceneController: NSObject, ObservableObject {
             botSpeedScales.append(profile.speedMultiplier)
             catchUp += profile.catchUpStrength
         }
-        botCatchUpStrength = bots.isEmpty ? 0.12 : catchUp / Float(bots.count)
+        botCatchUpStrength = bots.isEmpty ? 0.07 : catchUp / Float(bots.count)
     }
 
     private func hideBots() {
@@ -707,7 +707,7 @@ final class GameSceneController: NSObject, ObservableObject {
         let skill = botBrains[botIndex].skill
         // Weaker bots fire less often even when the situation fits.
         let chanceGate = Float.random(in: 0...1)
-        guard chanceGate < (0.35 + skill * 0.55) else { return false }
+        guard chanceGate < (0.22 + skill * 0.45) else { return false }
 
         switch type {
         case .speedBoost:
@@ -774,8 +774,8 @@ final class GameSceneController: NSObject, ObservableObject {
                 personalSpeed *= botSpeedScales[index]
                 let referenceZ = player.hasFinished ? finishZ : player.position.z
                 let gap = referenceZ - racer.position.z
-                if gap > 4, botCatchUpStrength > 0.01, !racer.hasFinished {
-                    personalSpeed *= 1 + min(botCatchUpStrength, gap * botCatchUpStrength * 0.045)
+                if gap > 5, botCatchUpStrength > 0.01, !racer.hasFinished {
+                    personalSpeed *= 1 + min(botCatchUpStrength, gap * botCatchUpStrength * 0.03)
                 }
             } else {
                 lateral = 0
